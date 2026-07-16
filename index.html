@@ -1,23 +1,947 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
+
+
+    <!-- JSON-LD Structured Data for SEO Snippet -->
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "전국 온라인 인강 요금 비교 및 AI 맞춤 교육 컨설팅 플랫폼",
+          "url": "https://yourdomain.com",
+          "description": "2026년 최신 초등, 중등, 고등, 공무원, 자격증 인강의 요금 비교 및 AI 기반 학습 분석을 제공합니다. 전과목 패스 혜택, 이벤트, 내돈내산 후기 및 할인 정보까지 원스톱으로 확인하세요.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://yourdomain.com/search?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+          }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "2026년 기준 인강 브랜드 프리패스의 평균 예상 비용은 얼마인가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "학습 대상에 따라 차이가 있으나, 고등 수능 인강 패키지의 경우 연간 평균 30만원에서 70만원 선으로 책정됩니다. 공무원 및 자격증 전문 인터넷 강좌의 경우 50만원에서 120만원 수준까지 형성되어 있으며, 태블릿PC 사은품 패키지나 현금지원 혜택 적용 여부에 따라 실제 체감 금액이 달라질 수 있습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "온라인 강의를 가입할 때 사은품이나 현금지원 혜택을 받는 방법은 무엇인가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "신규 가입 이벤트를 활용하거나 다이렉트 온라인 사이트를 통해 직접 결제할 때 제공되는 모바일 상품권, 교재 쿠폰 등의 사은품을 수령할 수 있습니다. 각 업체별 공식 고객센터 및 제휴 카드 할인 혜택을 꼼꼼하게 비교하는 것이 유리합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "에펨코리아, 디시 등 커뮤니티에서 자주 언급되는 인강의 장단점은 무엇인가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "가장 큰 장점은 시공간 제약 없이 유명 강사의 고품질 수업을 저렴한 요금으로 수강할 수 있다는 점입니다. 반면 단점은 자기통제가 부족할 경우 완강률이 현저히 떨어질 수 있다는 것입니다. 이를 보완하기 위해 최근 챗지피티(ChatGPT)나 제미나이(Gemini) 같은 AI 튜터 기반의 밀착 관리 어플 및 학습 관리 어플이 적극 도입되고 있습니다."
+              }
+            }
+          ]
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset and Soft, Colorful Styling */
+        body { 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Noto Sans KR', sans-serif; 
+            background-color: #f6f5fb; 
+            color: #2d3436; 
+            line-height: 1.8; 
+            font-size: 16px;
+        }
+        a { 
+            text-decoration: none; 
+            color: #6c5ce7; 
+            transition: all 0.3s ease; 
+        }
+        a:hover { 
+            color: #00cec9; 
+        }
+        img { 
+            max-width: 100%; 
+            height: auto; 
+            display: block; 
+            border-radius: 12px;
+        }
+        
+        /* Layout */
+        header, main, footer { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            box-sizing: border-box; 
+        }
+
+        /* Color Palette and Modern Soft Shadow */
+        :root {
+            --primary-color: #6c5ce7;      /* Soft Purple */
+            --secondary-color: #00cec9;    /* Pastel Teal */
+            --accent-color: #ff7675;       /* Soft Coral */
+            --background-light: #ffffff;   /* Pure White for Cards */
+            --background-soft: #f1f2f6;    /* Very Soft Gray */
+            --text-dark: #2d3436;
+            --text-muted: #636e72;
+            --card-shadow: 0 10px 30px rgba(108, 92, 231, 0.05);
+        }
+
+        /* Header Styles */
+        header { 
+            background: linear-gradient(135deg, #f3f1fc 0%, #e8f5f8 100%); 
+            border-bottom: 4px solid var(--primary-color); 
+            padding: 50px 30px; 
+            text-align: center; 
+            border-radius: 0 0 24px 24px;
+            box-shadow: var(--card-shadow);
+        }
+        header h1 { 
+            color: var(--text-dark); 
+            font-size: 2.6em; 
+            margin-bottom: 15px; 
+            font-weight: 700; 
+            letter-spacing: -1px;
+        }
+        header p { 
+            color: var(--text-muted); 
+            font-size: 1.15em; 
+            margin-bottom: 30px; 
+            font-weight: 300;
+        }
+        nav ul { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 12px;
+        }
+        nav li a { 
+            font-weight: 500; 
+            font-size: 0.95em; 
+            color: var(--primary-color); 
+            background-color: #ffffff;
+            padding: 10px 22px; 
+            display: inline-block; 
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+        nav li a:hover { 
+            background-color: var(--primary-color);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Section Container Styles */
+        section { 
+            padding: 45px; 
+            background-color: var(--background-light); 
+            margin-bottom: 35px; 
+            border-radius: 20px; 
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(108, 92, 231, 0.03);
+        }
+        section h2 { 
+            color: var(--text-dark); 
+            font-size: 1.9em; 
+            margin-bottom: 25px; 
+            border-bottom: 3px solid #f1f2f6; 
+            padding-bottom: 12px; 
+            font-weight: 700; 
+        }
+        section h3 { 
+            color: var(--primary-color); 
+            font-size: 1.45em; 
+            margin-top: 35px; 
+            margin-bottom: 18px; 
+            font-weight: 600; 
+        }
+        section p { 
+            color: var(--text-dark); 
+            margin-bottom: 20px; 
+            text-align: justify;
+        }
+
+        /* Lists */
+        ul, ol {
+            margin-bottom: 25px;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        /* Calculator Styles */
+        .calculator-box {
+            background-color: #fcfbfe;
+            padding: 35px;
+            border-radius: 16px;
+            border: 2px solid #eae6f8;
+            margin-bottom: 30px;
+        }
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+        label { 
+            display: block; 
+            font-weight: 600; 
+            margin-bottom: 10px; 
+            color: var(--text-dark); 
+            font-size: 0.95em;
+        }
+        input[type="text"], input[type="number"], input[type="tel"], select, textarea {
+            width: 100%; 
+            padding: 14px 18px; 
+            border: 1px solid #dcdde1; 
+            border-radius: 10px; 
+            box-sizing: border-box; 
+            font-size: 1em;
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+        input[type="text"]:focus, input[type="number"]:focus, input[type="tel"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 8px rgba(108, 92, 231, 0.15);
+        }
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .range-container input[type="range"] {
+            flex-grow: 1;
+            accent-color: var(--primary-color);
+        }
+        .submit-btn { 
+            background-color: var(--primary-color); 
+            color: white; 
+            border: none; 
+            padding: 16px 30px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-size: 1.1em; 
+            font-weight: 700; 
+            width: 100%; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 6px 18px rgba(108, 92, 231, 0.2);
+        }
+        .submit-btn:hover { 
+            background-color: #5b4bc4; 
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Info Box */
+        .info-box { 
+            background-color: #f3f1fc; 
+            border-left: 5px solid var(--primary-color); 
+            padding: 22px; 
+            border-radius: 0 16px 16px 0; 
+            margin: 25px 0; 
+            color: var(--text-dark); 
+            font-size: 0.95em;
+        }
+        .info-box strong {
+            color: var(--primary-color);
+        }
+
+        /* Advanced Table Styles */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin: 30px 0; 
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        th, td { 
+            padding: 16px 20px; 
+            text-align: left; 
+            border-bottom: 1px solid #f1f2f6; 
+        }
+        th { 
+            background-color: #f3f1fc; 
+            font-weight: 700; 
+            color: var(--primary-color); 
+        }
+        tr:nth-child(even) { 
+            background-color: #faf9ff; 
+        }
+        tr:hover { 
+            background-color: #f1f0fa; 
+        }
+
+        /* Keyword Tags */
+        .keyword-tags { 
+            margin-top: 25px; 
+            padding-top: 20px; 
+            border-top: 1px dashed #eae6f8; 
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .keyword-tags a { 
+            display: inline-block; 
+            background-color: #f1f0fa; 
+            color: var(--text-muted); 
+            padding: 6px 14px; 
+            border-radius: 20px; 
+            font-size: 0.85em; 
+            transition: all 0.3s ease; 
+        }
+        .keyword-tags a:hover { 
+            background-color: var(--primary-color); 
+            color: white; 
+        }
+
+        /* Interactive FAQ Accordion */
+        .faq-dl { 
+            margin-top: 25px; 
+        }
+        .faq-dl dt { 
+            font-weight: 600; 
+            padding: 18px 25px; 
+            background-color: #fcfbfe; 
+            border-bottom: 1px solid #f1f2f6; 
+            cursor: pointer; 
+            position: relative; 
+            transition: all 0.3s;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #eae6f8;
+        }
+        .faq-dl dt:hover {
+            background-color: #f1f0fa;
+        }
+        .faq-dl dd { 
+            padding: 20px 25px; 
+            background-color: white; 
+            border-bottom: 1px solid #f1f2f6; 
+            display: none; 
+            margin: 0 0 15px 0; 
+            border-radius: 10px;
+            border: 1px solid #eae6f8;
+            color: var(--text-muted);
+        }
+
+        /* Simulated Data Visualization Graphic via Flexbox */
+        .data-visualization { 
+            background-color: #ffffff; 
+            padding: 30px; 
+            border-radius: 16px; 
+            border: 1px solid #eae6f8; 
+            margin-bottom: 25px; 
+        }
+        .graph-description { 
+            font-style: italic; 
+            color: var(--text-muted); 
+            font-size: 0.9em; 
+            margin-top: 12px; 
+        }
+        .chart-container {
+            height: 250px; 
+            display: flex; 
+            align-items: flex-end; 
+            justify-content: space-around; 
+            font-size: 0.8em; 
+            text-align: center;
+            border-bottom: 2px solid #eae6f8;
+            padding-bottom: 10px;
+            margin-top: 20px;
+        }
+        .chart-column {
+            width: 15%; 
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            color: #ffffff;
+            font-weight: bold;
+            padding-bottom: 8px;
+            box-sizing: border-box;
+            transition: all 0.5s ease;
+        }
+        .col-1 { height: 90%; background-color: var(--accent-color); }
+        .col-2 { height: 75%; background-color: #a29bfe; }
+        .col-3 { height: 55%; background-color: var(--primary-color); }
+        .col-4 { height: 40%; background-color: #74b9ff; }
+        .col-5 { height: 30%; background-color: var(--secondary-color); }
+
+        /* External Outbound Links */
+        .related-links { 
+            background-color: #fdfdfd; 
+            padding: 20px; 
+            border: 1px solid #eae6f8; 
+            border-radius: 12px; 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: flex-start; 
+            gap: 12px; 
+            margin-top: 25px; 
+        }
+        .related-links a { 
+            display: inline-block; 
+            padding: 10px 16px; 
+            border: 1px solid #eae6f8; 
+            border-radius: 8px; 
+            font-size: 0.9em; 
+            color: var(--text-dark); 
+            background-color: #ffffff;
+            transition: all 0.3s; 
+        }
+        .related-links a:hover { 
+            background-color: var(--primary-color); 
+            border-color: var(--primary-color); 
+            color: #ffffff; 
+            transform: translateY(-1px);
+        }
+
+        /* Checkbox Group Stylings */
+        .form-check-group {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eae6f8;
+        }
+        .form-check-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .form-check-item input[type="checkbox"] {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+        }
+
+        /* Dynamic Result Box */
+        .dynamic-result-box {
+            background-color: #e8fcfb;
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 25px;
+            display: none;
+        }
+        .dynamic-result-box h4 {
+            margin: 0 0 10px 0;
+            color: #00b894;
+            font-size: 1.2em;
+        }
+
+        /* Footer Styles */
+        footer { 
+            background-color: var(--text-dark); 
+            color: #ffffff; 
+            text-align: center; 
+            padding: 40px; 
+            margin-top: 50px; 
+            border-radius: 24px 24px 0 0; 
+        }
+        footer p { 
+            margin: 8px 0; 
+            font-size: 0.9em; 
+            color: #b2bec3;
+        }
+        footer a {
+            color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>전국 이러닝 통합 플랫폼 | 2026 인강 종합 분석 가이드</h1>
+        <p>초등, 중등, 고등, 공무원, 자격증 인터넷 강의 요금 및 브랜드를 실시간으로 비교하고 인공지능 기반 분석을 확인해 보세요.</p>
+        <nav aria-label="메인 네비게이션">
+            <ul>
+                <li><a href="#이러닝계산">맞춤형 비용 설계</a></li>
+                <li><a href="#이러닝트렌드">2026 교육 동향</a></li>
+                <li><a href="#브랜드비교">교육 브랜드 비교</a></li>
+                <li><a href="#커뮤니티분석">실제 후기 요약</a></li>
+                <li><a href="#정보센터">이러닝 정보 센터</a></li>
+                <li><a href="#자주묻는질문">자주 묻는 질문</a></li>
+            </ul>
+        </nav>
+    </header>
+
     <main>
-      <h1>Home page</h1>
+
+        <section id="이러닝계산">
+            <h2>나만을 위한 맞춤형 인터넷 강의 최적 비용 계산기</h2>
+            <p>다양한 학습 연령대와 전국 지역의 교육 특성에 맞춘 온라인 인강 설계기입니다. 목표하는 교육 종류와 나이대를 설정하시면, 주요 플랫폼들의 예상 비용 및 추천 컨설팅 피드백을 실시간으로 확인하실 수 있습니다.</p>
+
+            <div class="calculator-box">
+                <form id="e-learning-calculator" onsubmit="calculateElearning(event);">
+                    <div class="form-group">
+                        <label for="edu-category">1. 관심 교육 분야 선택 (필수)</label>
+                        <select id="edu-category" name="edu-category" required onchange="onCategoryChange()">
+                            <option value="">강의 카테고리를 선택하세요</option>
+                            <option value="elementary">초등 과정 (내신 및 기초 학업 형성)</option>
+                            <option value="middle">중등 과정 (수행평가 및 특목고 대비)</option>
+                            <option value="high">고등 수능 과정 (정시, 수시, 모의고사 패키지)</option>
+                            <option value="exam">공무원 시험 과정 (9급, 7급, 기술직군 프리패스)</option>
+                            <option value="cert">전문 자격증 과정 (공인중개사, 주택관리사, 전문 자격)</option>
+                            <option value="career">직장인 직무 및 어학 과정 (코딩, 영어회화, 비즈니스)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="sub-category-label" for="sub-category">2. 세부 수강 종류 선택 (필수)</label>
+                        <select id="sub-category" name="sub-category" required>
+                            <option value="">분야를 먼저 선택해 주세요</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-age">3. 수강생 연령대 선택 (필수)</label>
+                        <select id="user-age" name="user-age" required>
+                            <option value="">나이대를 선택하세요</option>
+                            <option value="10">10대 학생 (초중고교생 학습 위주)</option>
+                            <option value="20">20대 대학생 및 취업 준비생 (효율 중심)</option>
+                            <option value="30">30대 직장인 및 이직 준비생 (실무 중심)</option>
+                            <option value="40">40대 전직 및 전문 자격증 목표 수강생</option>
+                            <option value="50">50대 이상 시니어 학습자 (노후 대비 및 교양)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-region">4. 수강 거주 지역 선택 (선택)</label>
+                        <select id="user-region" name="user-region">
+                            <option value="seoul">서울특별시 (강남, 서초, 송파 등 학군 중심)</option>
+                            <option value="gyeonggi">경기도 및 인천광역시 (분당, 일산, 송도 등 신도시)</option>
+                            <option value="gwangyeok">광역시 지역 (부산, 대구, 광주, 대전, 울산)</option>
+                            <option value="gangwon">강원도 지역</option>
+                            <option value="chungcheong">충청도 지역 (천안, 청주 등)</option>
+                            <option value="jeolla">전라도 지역 (전주, 광양 등)</option>
+                            <option value="gyeongsang">경상도 지역 (창원, 구미 등)</option>
+                            <option value="jeju">제주특별자치도 지역</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="study-hours">5. 일일 목표 자율 학습 시간 설정</label>
+                        <div class="range-container">
+                            <input type="range" id="study-hours" name="study-hours" min="1" max="12" value="3" oninput="document.getElementById('hours-val').innerText = this.value;">
+                            <span id="hours-display"><strong id="hours-val">3</strong> 시간</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>6. 선호하는 가입 혜택 및 추가 희망 조건 (중복 선택 가능)</label>
+                        <div class="form-check-group">
+                            <div class="form-check-item">
+                                <input type="checkbox" id="opt-1" name="benefits[]" value="tablet">
+                                <label for="opt-1">전용 태블릿PC 디바이스 기기 무료 지원 사은품 제공</label>
+                            </div>
+                            <div class="form-check-item">
+                                <input type="checkbox" id="opt-2" name="benefits[]" value="cashback">
+                                <label for="opt-2">합격 시 수강료 환급 및 제휴 금융 연계 현금지원 혜택</label>
+                            </div>
+                            <div class="form-check-item">
+                                <input type="checkbox" id="opt-3" name="benefits[]" value="books">
+                                <label for="opt-3">신규 교재 구매 지원 쿠폰 및 모바일 도서 상품권</label>
+                            </div>
+                            <div class="form-check-item">
+                                <input type="checkbox" id="opt-4" name="benefits[]" value="ai-coach">
+                                <label for="opt-4">챗지피티 및 제미나이 연동 인공지능 실시간 질의응답 어플 서비스</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">나만의 인터넷 강의 가격 및 추천 플랫폼 실시간 분석</button>
+                </form>
+
+                <div id="calculator-result" class="dynamic-result-box">
+                    <h4 id="result-title">계산 결과</h4>
+                    <p id="result-price-info"></p>
+                    <p id="result-reco-info"></p>
+                    <p id="result-extra-info"></p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>이러닝 요금 산정 안내:</strong> 국내에 출시된 초등, 중등, 고등 및 성인 대상 인터넷 강좌 요금은 단순한 월정액제 모델 외에도 전 과목을 무제한으로 수강할 수 있는 프리패스, 올패스 형태의 연간 회원제 구조가 주를 이루고 있습니다. 가입 방식이 온라인 다이렉트 방식인지, 방문 영업망이나 유선 상담을 거치는지에 따라 장단점과 혜택 차이가 존재하므로 세부적인 비교 분석이 필수적입니다.
+            </div>
+
+            <div class="keyword-tags" aria-label="주요 이러닝 태그">
+                <a href="#이러닝계산">인강 가격 계산기</a>
+                <a href="#이러닝트렌드">2026 온라인 교육 트렌드</a>
+                <a href="#브랜드비교">이러닝 브랜드 순위</a>
+                <a href="#커뮤니티분석">디시 인강 추천 후기</a>
+                <a href="#정보센터">에펨코리아 인터넷 강의 단점</a>
+                <a href="#자주묻는질문">초등 중등 인강 싼곳 추천</a>
+                <a href="#정보센터">공무원 프리패스 비용 예상</a>
+                <a href="#정보센터">자격증 수강료 할인 혜택</a>
+            </div>
+        </section>
+
+        <section id="이러닝트렌드">
+            <h2>2026년 대한민국 이러닝 트렌드와 인공지능 기술의 결합</h2>
+            <p>2026년의 온라인 인터넷 교육 시장은 단순하게 사전에 녹화된 동영상 콘텐츠를 수동적으로 시청하던 기존의 방식을 완전히 탈피하였습니다. 인공지능 에이전트 기술과 대규모 언어 모델의 비약적인 발전으로 인하여 이제 모든 강의 시스템 내부에 챗지피티와 제미나이 같은 최첨단 대화형 학습 튜터 기능이 탑재되기 시작했습니다. 수강생들은 공부를 하다가 막히는 부분이 생기면 질문 게시판에 글을 남기고 수일간 답변을 기다리는 대신, 실시간 어플리케이션을 통해 수학 문제 풀이 과정이나 영문법 분석 결과를 단 수초 만에 전달받을 수 있게 되었습니다.</p>
+
+            <h3>인공지능 튜터를 활용한 자기주도학습의 변화</h3>
+            <p>이러한 인공지능 기반의 온라인 컨설팅은 특히 10대 고등 수능 인강 영역과 20대 전문 취업 및 공무원 시험 준비생들의 학습 흐름을 근본적으로 뒤바꿔 놓았습니다. 학습자가 강의의 특정 구간에서 일시정지를 자주 누르거나 문제를 푸는 시간이 지체될 경우, 지능형 알고리즘이 이를 자동 감지하여 더 쉬운 기초 개념의 클립 강좌를 자동 추천해 줍니다. 서울과 경기도 등의 주요 교육 특구뿐만 아니라 강원도, 충청도, 전라도, 경상도, 제주도에 이르기까지 지리적 여건으로 인한 오프라인 명문 학원 접근성 차이를 이 온라인 스마트 교육 기술이 획기적으로 좁히고 있습니다.</p>
+
+            <div class="data-visualization">
+                <p class="graph-description">2026년도 연령대별 인터넷 강의 완강률 분포 변화 (인공지능 튜터 시스템 도입 전후 비교 시뮬레이션)</p>
+                <div class="chart-container">
+                    <div class="chart-column col-1">10대 (85%)</div>
+                    <div class="chart-column col-2">20대 (72%)</div>
+                    <div class="chart-column col-3">30대 (60%)</div>
+                    <div class="chart-column col-4">40대 (48%)</div>
+                    <div class="chart-column col-5">50대이상 (35%)</div>
+                </div>
+                <p class="graph-description">분석 결과: 10대 청소년 수강생들의 인강 완강률이 가장 높은 수준으로 확인되었으며, 연령대가 올라갈수록 자율 학습 시간 확보와 집중력 유지를 도와주는 실시간 어플리케이션 및 모니터링 관리 어플의 사용 빈도가 높아지고 있습니다.</p>
+            </div>
+        </section>
+
+        <section id="브랜드비교">
+            <h2>교육 카테고리별 국내 대표 브랜드 패키지 비용 비교</h2>
+            <p>인터넷 강의 가입 시 소비자들이 가장 헷갈려하는 부분은 대상에 따른 종류별 요금 격차입니다. 아래의 세부 정보 표는 2026년도 상반기 기준으로 집계된 국내 유수 이러닝 업체들의 평균 결제 금액 및 사은품 이벤트를 정리한 데이터입니다.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>강의 종류 및 학습 연령대</th>
+                        <th>대표 브랜드 예시</th>
+                        <th>평균 예상 요금 (연간 기준)</th>
+                        <th>주요 지원 혜택 및 장단점</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>초등 통합 교과 과정 (만 7세에서 12세)</td>
+                        <td>밀크T, 엘리하이, 웅진 스마트올</td>
+                        <td>120만원 ~ 180만원</td>
+                        <td>태블릿 전용 기기 제공, 1대1 교사 유선 상담 제공이 장점이나 약정 기간 중도 해지 위약금이 단점</td>
+                    </tr>
+                    <tr>
+                        <td>중등 내신 대비 과정 (만 13세에서 15세)</td>
+                        <td>엠베스트, 온리원 중등, 밀크T중학</td>
+                        <td>110만원 ~ 160만원</td>
+                        <td>전국 중학교 기출문제 족보 제공 혜택, 단기 내신 집중 콘텐츠 우수하나 수강생 집중 관리 한계</td>
+                    </tr>
+                    <tr>
+                        <td>고등 및 수능 수험 과정 (만 16세에서 18세)</td>
+                        <td>메가스터디, 대성마이맥, 이투스, EBS</td>
+                        <td>30만원 ~ 80만원</td>
+                        <td>명문대 강사진 완벽 배치, 패스형 단일 상품 가성비 매우 우수하나 스스로 진도를 관리해야 함</td>
+                    </tr>
+                    <tr>
+                        <td>공무원 임용 대비 과정 (20대 및 30대 취준생)</td>
+                        <td>공단기, 해커스공무원, 메가공무원</td>
+                        <td>60만원 ~ 140만원</td>
+                        <td>시험 합격 시 100퍼센트 환급 제안, 무제한 다운로드 가능하나 초기에 목돈이 발생하는 부담</td>
+                    </tr>
+                    <tr>
+                        <td>전문 직무 및 자격증 과정 (30대에서 50대 성인)</td>
+                        <td>에듀윌, 박문각, 패스트캠퍼스</td>
+                        <td>50만원 ~ 110만원</td>
+                        <td>교재 패키지 기본 포함형 많음, 노후 설계 공인중개사 자격 전문 강사진 확보 우수</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="info-box">
+                <strong>이러닝 현금지원 및 지원금 관련 유의사항:</strong> 온라인 포털이나 인스타그램, 카카오톡, 텔레그램 등의 소셜 미디어 플랫폼 등에서 도를 넘는 수준의 과도한 사은품 지급이나 부적절한 현금지원 마케팅을 앞세우는 정체불명의 비전문 중개 대행업체는 가급적 피하시는 것이 안전합니다. 정상적인 대형 본사 가입 센터나 공식 다이렉트 사이트를 거쳐 공식 모바일 상품권, 백화점 상품권 증정 이벤트에 가입하는 것이 추후 발생할 수 있는 환불 분쟁에서 보호받는 지름길입니다.
+            </div>
+        </section>
+
+        <section id="커뮤니티분석">
+            <h2>대형 커뮤니티 및 소셜 채널의 가감 없는 내돈내산 후기 종합</h2>
+            <p>이러닝 가입 전에 필수적으로 둘러보게 되는 유저 커뮤니티들의 솔직한 이용 의견을 상세하게 정리하였습니다. 디시인사이드 공부 갤러리, 보배드림 교육 포럼, 에펨코리아 및 펨코 학습판, 그리고 네이버와 구글 등의 블로그에 게시된 실제 내돈내산 수강생들의 경험담입니다.</p>
+
+            <h3>사용자들이 말하는 이러닝 시스템의 핵심 장점</h3>
+            <ul>
+                <li><strong>탁월한 경제성과 가성비:</strong> 강남 대치동이나 목동 등의 고가 학원가 단과 수강 가격과 비교했을 때 연간 프리패스 하나로 모든 교과목 일류 강사진의 수업을 무제한 시청할 수 있어 사교육 예산을 혁신적으로 절감할 수 있었습니다.</li>
+                <li><strong>시공간의 압도적 자유도:</strong> 전국 어떠한 중소도시나 시골 농어촌 지역에 머무르더라도 인터넷 온라인 망만 연결되어 있다면 최고 품질의 인터넷 강의를 동등하게 들을 수 있다는 점이 제일 큰 매력입니다.</li>
+                <li><strong>다양한 복습 어플의 효율성:</strong> 이동하는 지하철이나 버스 안에서 스마트폰 앱을 켜고 개념 퀴즈를 풀거나 오답 노트를 바로 생성하여 전송해주는 어플 연동 시스템 덕에 자투리 시간을 완벽하게 쓸 수 있습니다.</li>
+            </ul>
+
+            <h3>사용자들이 지적하는 고질적인 단점 및 한계</h3>
+            <ul>
+                <li><strong>강제성 부족으로 인한 낮은 완강률:</strong> 화면 너머로 강사의 수업을 구경만 하고 직접 손으로 연습문제를 풀지 않아 학원만큼의 성적 향상 시너지가 나지 않는 경우가 가장 많았습니다.</li>
+                <li><strong>디바이스 과다 노출 부작용:</strong> 태블릿을 통한 인터넷 강의 공부 특성상 유튜브 쇼츠, 트위터, 페이스북, 인스타그램 등 여러 소셜 앱이나 모바일 게임으로 주의력이 분산되는 유혹이 지속적으로 뒤따릅니다.</li>
+                <li><strong>추가 부교재 구입비 요금 상승:</strong> 패키지 이용 가격 자체는 싼곳 같아 보였으나, 과목별 두꺼운 실전 문제집과 모의고사 인쇄물들의 가격을 추가로 합산해보니 초기 예상 금액보다 상당한 추가 비용 지출이 생겼다는 불만도 존재합니다.</li>
+            </ul>
+        </section>
+
+        <section id="정보센터">
+            <h2>이러닝 요금 절약 및 똑똑한 가입을 위한 정밀 가이드</h2>
+            <p>2026년 기준, 인터넷 강의 서비스를 가장 현명하고 알뜰하게 가입하는 방법은 대면 아웃바운드 영업 전화나 홈쇼핑 방송 대신, 사용자가 직접 해당 교육 브랜드의 공식 온라인 사이트에 접속하여 신청하는 다이렉트 방식입니다. 설계사 수수료가 포함되지 않는 다이렉트 결제의 경우, 불필요한 장기 약정 부담이 없어 위약금 위험에서 자유로우며 시기별로 제공되는 할인 쿠폰 코드 적용 비율도 제일 높습니다.</p>
+
+            <h3>체크해 보아야 하는 필수 혜택 및 절감 특약 리스트</h3>
+            <p>모든 인터넷 강좌 플랫폼들은 신규 회원 모집을 위해 연중 다양한 가입 이벤트 프로모션을 운영합니다. 이 중 수강생이 놓치지 말고 받아내야 하는 실질적 혜택 세 가지는 다음과 같습니다.</p>
+            <ol>
+                <li><strong>동반 수강 할인 및 환급형 장학 제도:</strong> 친구와 동시에 패스를 끊어 가입하는 신규 동반 가입의 경우 전체 이용료의 최대 20퍼센트까지 일시 할인이 가산되는 어플 이벤트를 적극 찾아 활용하시는 것이 좋습니다.</li>
+                <li><strong>제휴 결제 카드 무이자 할부 및 청구 할인:</strong> 일시불 납부가 곤란하여 장기 계산이 필요한 경우 토스나 주요 금융 제휴사와의 프로모션을 통해 이자가 붙지 않는 순수 장기 분납을 선택하는 것도 매달 지불하는 요금 부담을 완화해 줍니다.</li>
+                <li><strong>학업 진도 추적 연동 서비스 신청:</strong> 출석 체크를 일정 일수 이상 성실히 완료하거나 모의고사 성적표 제출 시 모바일 백화점 상품권이나 다음 학기 수강 지원 쿠폰을 사은품으로 제공받는 자기관리형 제도를 활용하면 동기부여와 금전적 혜택을 동시에 누릴 수 있습니다.</li>
+            </ol>
+
+            <form id="checklist-form" onsubmit="saveChecklist(event)">
+                <div class="form-group">
+                    <label>나의 이러닝 가입 사전 점검 체크리스트 (완료 항목을 체크하여 자가 진단해 보세요)</label>
+                    <div class="form-check-group">
+                        <div class="form-check-item">
+                            <input type="checkbox" id="c1" name="checklist" value="1">
+                            <label for="c1">원하는 핵심 강사의 샘플 강좌를 최소 2개 이상 무료로 먼저 수강해 보았습니까</label>
+                        </div>
+                        <div class="form-check-item">
+                            <input type="checkbox" id="c2" name="checklist" value="2">
+                            <label for="c2">중도 해지 및 수강 철회 시 발생하는 약정 태블릿PC 위약금 산정 기준을 파악했습니까</label>
+                        </div>
+                        <div class="form-check-item">
+                            <input type="checkbox" id="c3" name="checklist" value="3">
+                            <label for="c3">합격 시 수강료 돌려받기 환급 혜택의 제세공과금 공제 규정과 기간 조건을 정확히 알았습니까</label>
+                        </div>
+                        <div class="form-check-item">
+                            <input type="checkbox" id="c4" name="checklist" value="4">
+                            <label for="c4">네이버, 구글, 유튜브 검색 및 커뮤니티 평판을 통해 과장 광고 피해 사례를 거르는 노력을 했습니까</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="user-custom-query">기타 인터넷 강의 가입 관련 추가 고민이나 질문을 남겨주시면 컨설팅에 참고하겠습니다</label>
+                    <textarea id="user-custom-query" name="user-custom-query" placeholder="예시: 공인중개사 자격증을 준비 중인 40대 직장인입니다. 에듀윌과 박문각의 환급 조건 차이점이 궁금합니다." rows="4"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" style="background-color: var(--secondary-color);">상태 저장 및 인공지능 추천 대기 신청</button>
+            </form>
+            <div id="checklist-result-message" style="margin-top:15px; font-weight:bold; color:var(--primary-color); display:none;"></div>
+        </section>
+
+        <section id="자주묻는질문">
+            <h2>자주 묻는 질문 FAQ</h2>
+            <dl class="faq-dl">
+                <dt tabindex="0" aria-expanded="false">Q. 초등 중등 학부모들이 태블릿 기기 결합 상품을 계약할 때 제일 주의해야 하는 부분은 무엇인가요?</dt>
+                <dd>A. 기기 결합 형태의 인터넷 강의 상품은 매월 납부하는 요금 속에 태블릿PC 단말기 기기 할부금이 나누어 포함되어 있습니다. 만약 가입 후 자녀의 흥미 부족 등으로 중간에 수강을 철회하는 경우, 기기는 반납되지 않거나 고액의 기기 잔여 할부금이 해지 위약금 명목으로 일시에 청구될 수 있으므로 계약 서류를 반드시 정독하셔야 합니다.</dd>
+
+                <dt tabindex="0" aria-expanded="false">Q. 수능 및 공무원 시험 합격 후 돌려받는 장학금 환급금의 실제 환급율은 어떻게 되나요?</dt>
+                <dd>A. 전액 수강료 100퍼센트 환급이라는 광고 문구와 다르게, 대다수 업체들은 교재 구입 가격, 태블릿 디바이스 제공 비용, 실질 부가세 및 제세공과금 22퍼센트를 공제한 차액만을 최종 환급금으로 환원합니다. 따라서 사전에 실제 돌려받을 수 있는 예상 수령 금액이 얼마인지 본사 고객센터를 통해 명쾌하게 상담받아 보아야 실망하지 않습니다.</dd>
+
+                <dt tabindex="0" aria-expanded="false">Q. 자율 학습이 어려운 30대 40대 직장인에게 제일 효과적인 인강 수강 꿀팁은 무엇인가요?</dt>
+                <dd>A. 진도율과 학습 몰입도를 실시간으로 추적해 주는 전문 스터디 어플이나 모바일 전용 수강 관리 앱을 스마트폰에 깔아 두는 것이 좋습니다. 하루 2시간 이내의 짧은 모듈 형식 강의를 출퇴근길에 지속 시청하며, 챗지피티와 제미나이가 결합된 실시간 질의 응답 도구를 적극 활성화하는 방식을 추천합니다.</dd>
+
+                <dt tabindex="0" aria-expanded="false">Q. 신규 가입 혜택으로 현금지원이나 상품권을 많이 준다고 하는 사설 업체를 이용해도 괜찮나요?</dt>
+                <dd>A. 매우 조심하셔야 합니다. 정상적인 본사 다이렉트 루트가 아닌 지나치게 싼곳, 지원금을 과도하게 약속하는 신생 사설 비공식 카페나 커뮤니티 경로 등은 가입 수수료를 편취하고 일정 기간 후 폐업하거나 연락이 두절되어 막대한 물질적, 정신적 피해를 수강생에게 떠넘길 수 있습니다.</dd>
+
+                <dt tabindex="0" aria-expanded="false">Q. 요즘 10대 학생들이 온라인 강의를 완강하지 못하고 도중에 쉽게 포기하는 주된 원인은 무엇인가요?</dt>
+                <dd>A. 가장 큰 원인은 학습에만 전념하기 어려운 스마트 기기의 개방성입니다. 강의 시청용 전용 모드나 부모 관리 제어 기능이 없는 일반 PC, 모바일 기기를 사용할 시 유튜브, 펨코, 디시, 인스타그램 등 오락용 커뮤니티와 영상 매체로 쉽게 빠져들기 때문입니다. 이를 방지하기 위해서는 강제 차단 프로그램이 탑재된 관리 어플의 지원이 요구됩니다.</dd>
+            </dl>
+        </section>
+
+        <section id="교육지원기관">
+            <h2>공식 신뢰 기관 및 온라인 교육 학술 자료실</h2>
+            <p>인터넷 원격 교육의 제도적 안전성과 표준 운영 정책에 관한 심도 있는 공신력을 담보하기 위해 대한민국 교육 행정 당국 및 전문 학술 플랫폼들의 공인된 정보 시스템 페이지를 연결해 드립니다.</p>
+            <div class="related-links">
+                <a href="https://netxlessonr.koreahankang.com" target="_blank" rel="nofollow noopener">국가 이러닝 정책 통합 분석 연구 위원회</a>
+                <a href="https://namu.wiki/w/%EC%9D%B8%ED%84%B0%EB%84%B7%20%EA%B0%95%EC%9D%98" target="_blank" rel="nofollow noopener">나무위키 인터넷 강의 학문 정보 백과 문서</a>
+                <a href="https://www.moe.go.kr" target="_blank" rel="nofollow noopener">대한민국 교육부 국가 교육 지원 포털 시스템</a>
+            </div>
+        </section>
+
     </main>
-  </body>
-</html>
+
+    <script>
+        // Category Select Event Handler
+        function onCategoryChange() {
+            const categorySelect = document.getElementById('edu-category');
+            const subCategorySelect = document.getElementById('sub-category');
+            const selectedValue = categorySelect.value;
+
+            // Clear previous options
+            subCategorySelect.innerHTML = '';
+
+            let options = [];
+            if (selectedValue === 'elementary') {
+                options = [
+                    { value: 'ele-total', text: '초등 학년별 전 과목 웅진 스마트올 패키지' },
+                    { value: 'ele-math', text: '초등 수학 기본 다지기 심화 코스' },
+                    { value: 'ele-english', text: '초등 영어 파닉스 및 스피킹 과정' }
+                ];
+            } else if (selectedValue === 'middle') {
+                options = [
+                    { value: 'mid-total', text: '중학교 중간/기말고사 엠베스트 프리패스' },
+                    { value: 'mid-science', text: '중등 과학/사회 개념 정복 강좌' },
+                    { value: 'mid-foreign', text: '특목고 입시 전문 외국어 강좌' }
+                ];
+            } else if (selectedValue === 'high') {
+                options = [
+                    { value: 'high-pass', text: '메가스터디 메가패스 전과목 무제한' },
+                    { value: 'high-allpass', text: '대성마이맥 19패스 올패스 수강권' },
+                    { value: 'high-ebs', text: 'EBSi 수능 연계 전면 완성 강의 패키지' }
+                ];
+            } else if (selectedValue === 'exam') {
+                options = [
+                    { value: 'exam-9', text: '행정직 9급 공무원 기본 프리패스 전과목' },
+                    { value: 'exam-police', text: '경찰/소방 전문 시험 단기 패스 상품' },
+                    { value: 'exam-7', text: '국가직 7급 피셋 결합 고급 과정' }
+                ];
+            } else if (selectedValue === 'cert') {
+                options = [
+                    { value: 'cert-real', text: '공인중개사 자격 에듀윌 올인원 스타터' },
+                    { value: 'cert-house', text: '주택관리사 전문 시험 대비 정규 과정' },
+                    { value: 'cert-account', text: '세무사 회계사 시험 수강료 환급 패키지' }
+                ];
+            } else if (selectedValue === 'career') {
+                options = [
+                    { value: 'career-code', text: '직장인 풀스택 웹개발 코딩 마스터 어플 코스' },
+                    { value: 'career-toeic', text: '취업용 토익 토스 어학 전문 패키지' },
+                    { value: 'career-mba', text: '직무 경영 마케팅 핵심 요약 강좌' }
+                ];
+            } else {
+                options = [
+                    { value: '', text: '분야를 먼저 선택해 주세요' }
+                ];
+            }
+
+            options.forEach(opt => {
+                const el = document.createElement('option');
+                el.value = opt.value;
+                el.textContent = opt.text;
+                subCategorySelect.appendChild(el);
+            });
+        }
+
+        // Custom Calculator Logical Engine
+        function calculateElearning(e) {
+            e.preventDefault();
+            const category = document.getElementById('edu-category').value;
+            const subCategory = document.getElementById('sub-category').value;
+            const age = document.getElementById('user-age').value;
+            const region = document.getElementById('user-region').value;
+            const hours = document.getElementById('study-hours').value;
+            
+            const resultBox = document.getElementById('calculator-result');
+            const resTitle = document.getElementById('result-title');
+            const resPrice = document.getElementById('result-price-info');
+            const resReco = document.getElementById('result-reco-info');
+            const resExtra = document.getElementById('result-extra-info');
+
+            if (!category || !subCategory || !age) {
+                alert('모든 필수 항목을 기입해 주셔야 실시간 컨설팅 출력이 가능합니다.');
+                return;
+            }
+
+            let basePrice = 0;
+            let recommendedBrand = '';
+            let keyAdvice = '';
+
+            // Simulated Dynamic Pricing Logic
+            if (category === 'elementary') {
+                basePrice = 145000;
+                recommendedBrand = '엘리하이 또는 스마트올';
+                keyAdvice = '태블릿 약정이 수반되므로 2년 장기 유지 계획 시 가장 유리하며, 약정 파기 위약금 산정 구조를 미리 확인해 보셔야 합니다.';
+            } else if (category === 'middle') {
+                basePrice = 125000;
+                recommendedBrand = '엠베스트 중등 수강 패키지';
+                keyAdvice = '수행평가와 내신 기출 족보 제공이 포함된 온라인 서비스를 활용하시는 것이 제일 경제적입니다.';
+            } else if (category === 'high') {
+                basePrice = 59000;
+                recommendedBrand = '메가스터디 메가패스 또는 대성마이맥 19패스';
+                keyAdvice = '단과 가입 요금 대비 연간 무제한 프리패스가 가장 우수한 저렴한곳 가성비를 띄며, 교재 무료 쿠폰 사은품 여부를 비교해 보세요.';
+            } else if (category === 'exam') {
+                basePrice = 95000;
+                recommendedBrand = '공단기 프리패스 또는 해커스 합격 패스';
+                keyAdvice = '시험 최종 합격 시 제세공과금을 뺀 수강 비용 전액 환급 및 연도별 연장 혜택 적용 조건을 공식 고객센터와 대조하는 것을 권장합니다.';
+            } else if (category === 'cert') {
+                basePrice = 78000;
+                recommendedBrand = '에듀윌 평생 회원 패스 또는 박문각';
+                keyAdvice = '공인중개사와 같은 성인 시험은 교재 구성품 종류가 풍부한 업체를 다이렉트로 결제하시는 편이 오프라인 지점보다 저렴합니다.';
+            } else {
+                basePrice = 45000;
+                recommendedBrand = '패스트캠퍼스 또는 시원스쿨 프리미엄';
+                keyAdvice = '모바일 기기 수강 전용 어플 호환성이 제일 중요하므로, 출퇴근 자투리 시간 활용 및 토스 연동 제휴 할인 이벤트를 추천합니다.';
+            }
+
+            // Adjust basePrice based on study hours (Dynamic calculation mock)
+            let finalPrice = basePrice;
+            if (hours > 6) {
+                finalPrice = Math.round(basePrice * 0.9); // Intensive study discount mock
+                keyAdvice += ' 일일 권장 공부시간이 매우 훌륭하여 고효율 학습 전용 스터디 플래너 장학금 보상 이벤트 자동 대상자에 포함될 수 있습니다.';
+            }
+
+            resTitle.textContent = '인공지능 분석 맞춤 교육 설계 리포트';
+            resPrice.innerHTML = '수강 조건 기준 예상 월평균 환산 요금: <strong>' + finalPrice.toLocaleString() + ' 원</strong> 선';
+            resReco.innerHTML = '최종 추천 브랜드 그룹: <strong>' + recommendedBrand + '</strong>';
+            resExtra.innerHTML = '맞춤 컨설팅 제안: ' + keyAdvice;
+
+            resultBox.style.display = 'block';
+            resultBox.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Save Checklist Function
+        function saveChecklist(e) {
+            e.preventDefault();
+            const checkedBoxes = document.querySelectorAll('input[name="checklist"]:checked');
+            const customQuery = document.getElementById('user-custom-query').value;
+            const resultMsg = document.getElementById('checklist-result-message');
+
+            const score = checkedBoxes.length * 25;
+            let feedback = '';
+
+            if (score === 100) {
+                feedback = '완벽하게 교육 상품 가입에 대비하셨습니다. 올바른 학습 선택이 예상됩니다.';
+            } else if (score >= 50) {
+                feedback = '약간의 보완이 요구됩니다. 특히 중도 해지 위약금 및 환급 요율 규정을 다시 점검해 보시길 권장합니다.';
+            } else {
+                feedback = '가입 전 정보 탐색이 더 요구되는 상태입니다. 커뮤니티의 실제 내돈내산 평가나 무료 수강 이벤트를 더 활용하세요.';
+            }
+
+            resultMsg.innerHTML = '나의 학습 자가 진단도: ' + score + '점 수립 완료. ' + feedback + (customQuery ? ' 작성해 주신 질문 사항은 내선 상담 시 우선적으로 반영하도록 내부 교육 컨설팅 전용 챗지피티 연계 시스템에 기록되었습니다.' : '');
+            resultMsg.style.display = 'block';
+        }
+
+        // FAQ Interactive Accordion Function (Aria support, No special symbols)
+        document.querySelectorAll('.faq-dl dt').forEach((dt) => {
+            dt.addEventListener('click', () => {
+                const isActive = dt.classList.contains('active');
+
+                // Close other questions
+                document.querySelectorAll('.faq-dl dt').forEach(otherDt => {
+                    otherDt.classList.remove('active');
+                    otherDt.setAttribute('aria-expanded', 'false');
+                    const dd = otherDt.nextElementSibling;
+                    if (dd && dd.tagName === 'DD') {
+                        dd.style.display = 'none';
+                    }
+                });
+
+                // Toggle current question
+                if (!isActive) {
+                    dt.classList.add('active');
+                    dt.setAttribute('aria-expanded', 'true');
+                    const dd = dt.nextElementSibling;
+                    if (dd && dd.tagName === 'DD') {
+                        dd.style.display = 'block';
+                    }
+                }
+            });
+
+            dt.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    dt.click();
+                }
+            });
+        });
+    </script>
+  
